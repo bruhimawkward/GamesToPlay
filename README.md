@@ -1,4 +1,5 @@
-# portfolio
+# GamesToPlay
+List of games currently playing and future games to play
 
 This template should help get you started developing with Vue 3 in Vite.
 
