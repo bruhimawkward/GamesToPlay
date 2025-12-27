@@ -108,6 +108,6 @@ function logInUser() {
   console.log('User logged in successfully')
   logInDialog.value = false
   checkUserLoggedIn()
-  closeDialogAndRefresh()
+  closeDialog()
 }
 </script>
