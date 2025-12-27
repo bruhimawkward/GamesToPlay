@@ -17,6 +17,13 @@ a,
   padding: 3px;
 }
 
+.red {
+  text-decoration: none;
+  color: rgb(211, 1, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
 @media (hover: hover) {
   a:hover {
     background-color: hsla(125, 96%, 28%, 0.2);

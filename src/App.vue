@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import GamesToPlayList from './components/GamesToPlayList.vue'
+import Homepage from './components/Homepage.vue'
 import NavBar from './components/NavBar.vue'
-import HomePage from './components/HomePage.vue'
 </script>
 
 <template>
@@ -11,7 +11,7 @@ import HomePage from './components/HomePage.vue'
       <HomePage />
       <VMain class="fill-height">
         <!-- <GamesToPlayList /> -->
-      </VMain>
-    </VMain></VApp
-  >
+        <Homepage />
+      </VMain> </VMain
+  ></VApp>
 </template>

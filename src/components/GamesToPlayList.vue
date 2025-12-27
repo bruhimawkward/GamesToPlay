@@ -30,11 +30,11 @@
       </VCard>
     </VDialog>
 
-    <VDataTable :headers="headers" :items="games" class="mt-4">
+    <VDataTable :headers="headers" :items="gameList" class="mt-4">
       <template #item.actions="{ item }">
         <VRow class="d-flex">
           <VIcon class="mr-2" @click="editGame(item)">mdi-pencil</VIcon>
-          <VIcon @click="deleteGame(item)">mdi-delete</VIcon>
+          <!-- <VIcon @click="deleteGame(item)">mdi-delete</VIcon> -->
         </VRow>
       </template>
     </VDataTable>
@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { v4 as uuidv4 } from 'uuid'
 
 const headers = [
@@ -54,23 +54,11 @@ const headers = [
 ]
 
 //Test Data
-const games = ref([
-  {
-    title: 'The Legend of Zelda: Breath of the Wild',
-    genre: 'Action-Adventure',
-    startDate: '2023-01-15',
-    finishedDate: '2023-02-10',
-    id: uuidv4(),
+const props = defineProps({
+  games: {
+    type: Array,
   },
-  { title: 'God of War', genre: 'Action', startDate: '2023-03-05', finishedDate: '2023-03-25' },
-  {
-    title: 'Red Dead Redemption 2',
-    genre: 'Action-Adventure',
-    startDate: '2023-04-01',
-    finishedDate: '2023-05-15',
-    id: uuidv4(),
-  },
-])
+})
 
 const openDialog = ref(false)
 const tilte = ref('')
@@ -79,6 +67,8 @@ const startDate = ref('')
 const finishedDate = ref('')
 const addOrEdit = ref('')
 const editItem = ref<any>(null)
+
+const gameList = computed(() => props.games || [])
 
 //Edit Game
 const editGame = (item: any) => {
@@ -92,10 +82,10 @@ const editGame = (item: any) => {
 }
 
 //Delete Game
-const deleteGame = (item: any) => {
-  // Remove the game from the list using its id
-  games.value = games.value.filter((game) => game.id !== item.id)
-}
+// const deleteGame = (item: any) => {
+//   // Remove the game from the list using its id
+//   gameList.value = gameList.value.filter((game) => game.id !== item.id)
+// }
 
 //Open Add Game Dialog
 const addGameDialog = () => {
@@ -112,7 +102,7 @@ const cancelDialog = () => {
 
 //Submit New Game
 const submitAdd = () => {
-  games.value.push({
+  gameList.value.push({
     title: tilte.value,
     genre: genre.value,
     startDate: startDate.value,
